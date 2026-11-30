@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e25">
+<title>ОГЭ № 2 · Грамматическая основа</title>
+<style>
+:root{color-scheme:dark;--bg:#090e25;--rail:#0c122c;--ink:#f9f5ff;--muted:#b7bfdc;--card:#151e3e;--edge:#374367;--accent:#ff79b4;--on:#151325;--space:clamp(1.25rem,3.1vw,3.25rem);font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+h1,h2,h3,p{margin:0}
+ul{padding-inline-start:1.2em;margin:.4em 0 0}
+li+li{margin-top:.28em}
+.layout{display:grid;grid-template-columns:15.6rem minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100dvh;min-height:30rem;display:flex;flex-direction:column;align-self:start;background:var(--rail);border-right:1px solid var(--edge);z-index:3;overflow:auto}
+.brand{min-height:9.5rem;padding:1.6rem 1.3rem 1.15rem;position:relative;isolation:isolate;display:grid;align-content:end;border-bottom:1px solid var(--edge);background:#080c24}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.brand h1{font-size:1.49rem;line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 6px #050718,0 0 18px #050718,0 0 10px #050718}
+.brand h1 span{display:block;color:#ffd160;font-size:.82rem;letter-spacing:.09em;margin-bottom:.48rem}
+nav{display:grid;gap:.4rem;padding:1.05rem .8rem}
+.nav-btn{display:grid;grid-template-columns:1.85rem minmax(0,1fr);gap:.55rem;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:.72rem;padding:.62rem .55rem;font-size:.95rem;line-height:1.15;font-weight:bold}
+.nav-btn>span:nth-child(2){overflow-wrap:anywhere}
+.nav-btn:hover,.tool:hover{background:#202a4c}
+.nav-btn[aria-current="step"]{border-color:var(--nav-accent);background:#202743}
+.nav-num{width:1.8rem;height:1.8rem;border:1px solid currentColor;border-radius:50%;color:var(--nav-accent);display:grid;place-items:center;font-size:.82rem}
+.nav-btn[aria-current="step"] .nav-num{background:var(--nav-accent);color:var(--on);border-color:var(--nav-accent)}
+.nav-time{display:block;font-size:.74rem;color:var(--muted);margin-top:.24rem;font-weight:normal}
+.rail-end{margin:auto 1.1rem 1.1rem;display:grid;gap:.55rem;justify-items:start}
+.download{color:var(--muted);text-decoration:none}
+.download:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.tool{border:1px solid var(--edge);border-radius:.55rem;background:none;padding:.55rem .68rem;font-size:.85rem}
+.workspace{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;--accent:#ff79b4}
+.workspace::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(circle,#3b456c 1px,transparent 1.3px);background-size:24px 24px;opacity:.36}
+.stage{width:100%;max-width:1480px;margin:0 auto;flex:1;padding:1.4rem var(--space) 1.8rem}
+.stage-head{min-height:6.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;position:relative}
+.stage-head .sky{opacity:.64;mask-image:linear-gradient(90deg,transparent 25%,#000 80%)}
+.eyebrow,.caption,.meta{font-size:.82rem;font-weight:bold;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{color:var(--accent);margin-bottom:.48rem}
+h2{font-size:clamp(2rem,4.1vw,4.1rem);line-height:1;letter-spacing:-.045em;max-width:26ch;text-wrap:balance}
+.counter{font-size:.85rem;font-weight:bold;padding:.45rem .62rem;white-space:nowrap;background:var(--bg);border:1px solid var(--edge);border-radius:.5rem}
+.lede{font-size:clamp(1.05rem,1.55vw,1.36rem);line-height:1.35;color:var(--muted);margin-bottom:1rem;max-width:75ch}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:1.05rem;padding:clamp(1rem,2.15vw,2rem);min-width:0}
+.panel h3{font-size:clamp(1.35rem,2.5vw,2.15rem);line-height:1.08;letter-spacing:-.025em}
+.panel .caption{display:block;margin-bottom:.65rem}
+.meta{margin-top:.8rem;display:block;font-weight:normal;letter-spacing:.04em;text-transform:none}
+.pitch{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.name-card{font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.28;min-height:12.3rem;border-top:4px solid var(--student);position:relative;overflow:hidden}
+.name-card h3{color:var(--student)}
+.name-card ul{margin-top:.75rem}
+.name-card:nth-child(1){--student:#ff8bba;background:#281e40}
+.name-card:nth-child(2){--student:#78e9e4;background:#142c42}
+.warm{max-width:64rem;margin-inline:auto}
+.warm .question{max-width:68ch;color:var(--accent);font-size:clamp(1.1rem,1.85vw,1.62rem);font-weight:bold;line-height:1.32;margin-bottom:1em}
+.sentence{font-size:clamp(1.28rem,2.28vw,2.15rem);line-height:1.32;text-wrap:pretty;overflow-wrap:break-word}
+.foundation{font-size:clamp(1.23rem,2vw,1.9rem);line-height:1.32;font-weight:bold}
+.source-option{margin-top:.8rem}
+.source-option .caption{margin-bottom:.4rem}
+.source-option .foundation{color:#fff}
+.prompt{font-size:clamp(1rem,1.42vw,1.24rem);line-height:1.3;margin-bottom:.85rem;color:var(--muted)}
+.full{display:grid;grid-template-columns:minmax(0,2.33fr) minmax(15rem,1fr);gap:1rem;align-items:start}
+.workspace[data-full="true"] .stage-head{min-height:4.7rem;margin-bottom:.65rem}
+.workspace[data-full="true"] h2{font-size:clamp(1.85rem,3.45vw,3.45rem)}
+.workspace[data-full="true"] .stage{padding-bottom:.9rem}
+.full .panel{padding:clamp(.85rem,1.45vw,1.45rem)}
+.passage{display:grid;gap:.14rem;font-size:clamp(1.04rem,1.43vw,1.45rem);line-height:1.27}
+.passage p{padding:.23rem .48rem;border-left:3px solid transparent;border-radius:.2rem .45rem .45rem .2rem}
+.passage p.current{border-color:var(--accent);background:#243252}
+.passage .current .sentence-number{color:var(--accent);font-weight:bold}
+.mark{color:var(--on);background:var(--accent);border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .07em}
+.options{display:grid;gap:.38rem}
+.option{font-size:clamp(.96rem,1.32vw,1.24rem);line-height:1.23;background:#111936;border:1px solid var(--edge);border-radius:.6rem;text-align:left;padding:.59rem .64rem;min-height:2.65rem}
+.option:hover{background:#253252}
+.option[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent);background:#273350}
+.full.final .passage-panel{background:#17203f;border-left:4px solid var(--accent)}
+@media(min-width:851px){.full.final{grid-template-columns:minmax(15rem,1fr) minmax(0,2.33fr)}.full.final .options-panel{grid-column:1;grid-row:1}.full.final .passage-panel{grid-column:2;grid-row:1}}
+.full.final .options-panel{border-top:4px solid var(--accent)}
+.role{color:var(--accent);line-height:1.3;font-weight:bold;margin:.65rem 0 0}
+.reveal,.hint{line-height:1.4;border-radius:.72rem;margin-top:.8rem;padding:.75rem 1rem;font-size:clamp(1.02rem,1.4vw,1.27rem)}
+.reveal{border:1px solid var(--accent);background:#202c4e}
+.reveal strong{color:var(--accent)}
+.hint{border:1px dashed var(--edge);background:#171d3a;color:#f5e5ad}
+.hint b{color:#ffd465}
+.full .reveal,.full .hint{padding:.58rem .7rem;margin-top:.55rem}
+.fix{border-top:4px solid var(--accent)}
+.fix .source-option{display:grid;grid-template-columns:minmax(8rem,.35fr) minmax(0,1fr);align-items:baseline;gap:.8rem;padding:1rem 0 0;border-top:1px dashed var(--edge)}
+del{color:#ffacc6;text-decoration-thickness:.12em}
+ins{background:#ffdb77;color:#1a1726;border-radius:.22em;padding:.08em .22em;text-decoration:none}
+.vote{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(15rem,1fr);gap:1rem;align-items:start}
+.vote .source-option{margin:0;border-top:4px solid var(--accent)}
+.vote-note{margin-top:1.05rem;font-size:1.03rem;line-height:1.36;color:var(--muted)}
+.signs{font-size:2rem;font-weight:bold;color:var(--accent);letter-spacing:.2em;margin-top:.85rem}
+.person-switch{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
+.person-btn{border:1px solid var(--edge);border-radius:.85rem;display:flex;justify-content:space-between;gap:.65rem;align-items:center;text-align:left;background:#202342;padding:.9rem 1rem;font-size:clamp(1.15rem,2vw,1.55rem);font-weight:bold}
+.person-btn small{font-size:.75rem;color:var(--muted)}
+.person-btn:hover,.person-btn[aria-expanded="true"]{border-color:var(--accent);background:#303052}
+.solo-item .sentence{font-size:clamp(1.09rem,1.57vw,1.49rem)}
+.solo-item .foundation{font-size:clamp(1rem,1.4vw,1.28rem)}
+.finish{max-width:44rem;margin-inline:auto;border-top:4px solid var(--accent)}
+.finish p{font-size:1.16rem;margin-top:.7rem;color:var(--muted)}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.lines div{padding:.55rem .7rem;background:#111935;border-radius:.45rem;line-height:1.32}
+.lines strong{display:block;margin-bottom:.45rem}
+.sample{display:block;width:4rem;margin-bottom:.42rem;height:.48rem}
+.wavy{color:var(--accent);font-weight:bold;letter-spacing:-.08em;line-height:.28rem}
+.dashed{border-top:2px dashed var(--accent)}
+.dotted-dash{background:repeating-linear-gradient(90deg,var(--accent) 0 13px,transparent 13px 17px,var(--accent) 17px 19px,transparent 19px 24px);height:2px}
+.examples{margin-top:.75rem}
+.controls{position:sticky;bottom:0;z-index:2;background:#0c1229f7;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;gap:.62rem;align-items:center;padding:.8rem var(--space)}
+.controls .spacer{flex:1}
+.btn{min-height:2.72rem;padding:.55rem .83rem;border-radius:.6rem;border:1px solid var(--edge);background:#161f3b;font-weight:bold}
+.btn:hover:not(:disabled){background:#293452}
+.btn[aria-expanded="true"],.btn.reveal-btn{border-color:var(--accent)}
+.btn.next{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.btn.next:hover{background:color-mix(in srgb,var(--accent),white 16%)}
+.btn.back{min-width:2.8rem}
+@media(max-width:1170px){.layout{grid-template-columns:12.8rem minmax(0,1fr)}.stage-head{min-height:5.3rem}.full{grid-template-columns:minmax(0,1.86fr) minmax(12rem,1fr)}.full.final{grid-template-columns:minmax(12rem,1fr) minmax(0,1.86fr)}}
+@media(max-width:850px){.layout{display:block}.rail{position:relative;height:auto;min-height:0;border-right:0;border-bottom:1px solid var(--edge);overflow:visible}.brand{min-height:5rem;padding:.8rem 1rem}.brand h1{font-size:1.2rem}.brand h1 span{margin-bottom:.24rem}.rail nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:.42rem .6rem;gap:.18rem}.nav-btn{padding:.35rem .26rem;font-size:.76rem;grid-template-columns:1.45rem minmax(0,1fr);gap:.25rem}.nav-num{width:1.35rem;height:1.35rem;font-size:.69rem}.nav-time{font-size:.66rem}.rail-end{position:absolute;top:1.2rem;right:.65rem;margin:0}.rail-end .download{display:none}.stage{padding-top:.8rem}.stage-head{min-height:4.8rem}}
+@media(max-width:600px){.full,.full.final,.pitch,.vote{grid-template-columns:1fr}.name-card{min-height:0}.stage-head{align-items:start}.fix .source-option{display:block}.lines{grid-template-columns:1fr}.controls .spacer{display:none}.controls{padding:.55rem .65rem;gap:.4rem}.btn{font-size:.85rem;padding:.43rem .57rem}.counter{font-size:.72rem}.person-btn{display:block}.person-btn small{display:block;margin-top:.2rem}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="rail">
+    <header class="brand"><canvas class="sky" aria-hidden="true"></canvas><h1><span>ОГЭ № 2</span>Грамматическая<br>основа</h1></header>
+    <nav id="blocks" aria-label="Блоки урока"></nav>
+    <div class="rail-end"><button class="tool" id="fullscreen" type="button" aria-pressed="false">⛶&ensp;На весь экран</button><a class="tool download" id="download" href="oge-2-board.html" download hidden>Скачать HTML</a></div>
+  </aside>
+  <main class="workspace" id="board">
+    <section class="stage" aria-labelledby="title">
+      <header class="stage-head">
+        <canvas class="sky" aria-hidden="true"></canvas>
+        <div><p class="eyebrow" id="timing"></p><h2 id="title" tabindex="-1"></h2></div>
+        <p class="counter" id="counter"></p>
+      </header>
+      <div id="content"></div>
+    </section>
+    <footer class="controls" id="controls" aria-label="Управление доской"></footer>
+  </main>
+</div>
+<script>
+'use strict';
+const word = {"C7C4FC": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) были пальцы (предложение 1)", "2) природа предоставила (предложение 2)", "3) помощи хватало (предложение 3)", "4) ведёт начало (предложение 4)", "5) двенадцать получается (предложение 5)"], "sentences": ["(1)Самым первым инструментом счёта у древнего пещерного человека в верхнем палеолите, безусловно, были пальцы рук.", "(2)Природа предоставила человеку этот универсальный счётный инструмент.", "(3)У многих народов пальцы (или их суставы) при любых торговых операциях выполняли роль первого счётного устройства, для большинства бытовых потребностей людей их помощи вполне хватало.", "(4)Счёт дюжинами ведёт своё начало от счёта по фалангам пальцев рук, при этом большой палец играл роль счётчика, при помощи которого пересчитывались фаланги других пальцев.", "(5)Двенадцать получается, если, например, начать с нижней фаланги указательного пальца и закончить верхней фалангой мизинца."]}, "96AE75": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) кинематограф возник (предложение 1)", "2) он вырабатывал (предложение 2)", "3) кино свидетельствует (предложение 3)", "4) который является основой (предложение 4)", "5) сценарий есть (предложение 5)"], "sentences": ["(1)Кинематограф возник в конце XIX века.", "(2)Он постепенно овладевал звуком, цветом, широкоформатным экраном, а также вырабатывал систему выразительных и изобразительных средств, что помогло ему перерасти в разветвлённую и вполне самостоятельную отрасль культуры.", "(3)Но кино пользуется выразительно-изобразительными средствами и других видов искусства, что свидетельствует о его синтетичности.", "(4)Наиболее прочными и многообразными являются его связи с литературой, и это подтверждается возросшим значением сценария, который является основой картины.", "(5)А сценарий есть прежде всего явление литературное, в нём достигается естественный сплав драматического действия с элементами эпического повествования."]}, "4DB5DA": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) поджигает кучи (предложение 1)", "2) осенние ночные заморозки (предложение 2)", "3) они (не) укрыты (предложение 3)", "4) дым поднимается (и) опускается (предложение 4)", "5) он расстилается (предложение 5)"], "sentences": ["(1)Зачем садовод осенью при первых ночных заморозках поджигает разложенные по саду кучи влажного мусора?", "(2)Осенние ночные заморозки — это налетающий с севера холодный ветер и ясное небо.", "(3)Земля теряет накопленное за день тепло в результате конвекции и теплового инфракрасного излучения, и корни деревьев могут промёрзнуть, пока они не укрыты снегом.", "(4)Дым от костров поднимается невысоко и не сразу опускается на землю.", "(5)Он расстилается над садом, образуя некое «одеяло», которое препятствует конвекции воздуха и отражает инфракрасное излучение земли над всей площадью сада."]}, "A42059": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) потенциал огромен (предложение 1)", "2) он заключён (предложение 2)", "3) превышает показатели (предложение 3)", "4) возможности имеются (предложение 4)", "5) обладают ресурсами (предложение 5)"], "sentences": ["(1)Потенциал энергетических ресурсов Мирового океана огромен.", "(2)Он заключён в энергии морских волн, в суточных приливно-отливных движениях.", "(3)Суммарная мощность последних на нашей планете оценивается учёными от одного до шести миллиардов киловатт, причём первое из этих чисел намного превышает показатели энергетического потенциала всех рек земного шара.", "(4)Установлено, что возможности для сооружения крупных приливных электростанций имеются в 25–30 местах.", "(5)Самыми большими ресурсами приливной энергии обладают Россия, Франция, Канада, Великобритания, Австралия, Аргентина, США."]}, "14C905": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) телефон позволяет просматривать (предложение 1)", "2) сообщения хранятся в памяти телефона (предложение 2)", "3) услуга предоставляется (предложение 3)", "4) приём поддерживает (предложение 4)", "5) следует иметь в виду (предложение 5)"], "sentences": ["(1)Телефон позволяет просматривать и редактировать заранее составленные графические сообщения.", "(2)Эти графические сообщения хранятся в памяти телефона.", "(3)Использовать такую функцию можно только в том случае, если подобная услуга предоставляется текстовым оператором.", "(4)Приём и отображение графических сообщений возможны, если телефон поддерживает такую функцию.", "(5)Следует иметь в виду, что каждое графическое сообщение состоит из нескольких текстовых сообщений, поэтому стоимость передачи графического сообщения может оказаться больше, чем стоимость передачи текстового сообщения."]}, "C2B595": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) служила подсказкой (предложение 1)", "2) могло (предложение 2)", "3) Себастьян Кабот был (и) решил (предложение 3)", "4) произошло название (предложение 4)", "5) жители латинизировали (предложение 5)"], "sentences": ["(1)Географическая карта не раз служила подсказкой при выборе имени для вновь открытых химических элементов.", "(2)Но могло быть и по-другому.", "(3)В XVI веке испанский капитан Себастьян Кабот, плывя вверх по течению реки в Южной Америке, был поражён количеством серебра, которое было у местных индейцев, живших по берегам реки, и решил назвать её Ла-Платой, то есть серебряной (по-испански «плата» — серебро).", "(4)Отсюда впоследствии произошло и название всей страны.", "(5)Однако в начале XIX века владычество Испании кончилось, и, чтобы не вспоминать об этом печальном периоде, жители страны латинизировали её название; так на географических картах появилось слово «Аргентина»."]}, "CE1D70": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) зоологи (не) могут (предложение 1)", "2) неясно (предложение 2)", "3) напрашивается предположение (предложение 3)", "4) способна воспринимать цвет (предложение 4)", "5) важнее обстоятельство (предложение 5)"], "sentences": ["(1)Сложное строение волосков «меха» морской мыши, конечно, не было создано природой случайно, однако зоологи пока не могут установить его точное предназначение.", "(2)До сих пор даже неясно, обладает ли морская мышь цветовым зрением.", "(3)Если нет, то напрашивается предположение, что радужное свечение её меха либо отпугивает врагов, либо приманивает добычу.", "(4)Если морская мышь всё же способна воспринимать цвет, то радужные блики, скорее всего, как-то связаны с продолжением рода.", "(5)Но для нас гораздо важнее то обстоятельство, что двумерное фотонное строение ворсинок мышиного меха, формировавшееся в процессе эволюции на протяжении миллионов лет, начинает применяться в волоконно-оптических кабелях нового поколения."]}, "3C015C": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) большинство стало (предложение 1)", "2) компас (предложение 2)", "3) он был изобретён (предложение 3)", "4) пластинка указывала (предложение 4)", "5) европейцы начали изготавливать (предложение 5)"], "sentences": ["(1)Большинство великих географических открытий стало возможным благодаря использованию особых навигационных приборов.", "(2)Самый известный из них — компас.", "(3)Он был изобретён в Китае более двух тысяч лет назад.", "(4)Пластинка из магнитного железняка в этом компасе указывала не на север (как мы привыкли), а на юг, поэтому в Китае компас называли «ведающий югом».", "(5)После того как в XIII веке знаменитый итальянский путешественник Марко Поло привёз в Европу компас, европейцы сами начали изготавливать этот полезный прибор."]}, "82E572": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) среда постоянно меняется (предложение 1)", "2) нарушения вызывают (предложение 2)", "3) они способны адаптироваться (предложение 3)", "4) понимается приспособление (предложение 4)", "5) изменение могло бы погубить (предложение 5)"], "sentences": ["(1)Окружающая среда, в которой существуют живые организмы, постоянно меняется.", "(2)Многие из этих изменений вызывают серьёзные нарушения в работе органов и систем.", "(3)Но живые организмы способны защищаться от неблагоприятных воздействий и сохранять стабильность внутренней среды благодаря тому, что они способны адаптироваться.", "(4)Под адаптацией понимается совокупность всех физиологических реакций, обеспечивающих приспособление строения и функций организма или отдельного органа к изменению окружающей среды.", "(5)Если бы организм не обладал способностью адаптироваться, изменение условий существования могло бы его погубить."]}, "E493AB": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) соль поддерживает (предложение 1)", "2) может привести (предложение 2)", "3) соль содержится (предложение 3)", "4) организм получает (предложение 4)", "5) он поглощает (предложение 5)"], "sentences": ["(1)Соль (хлорид натрия) организует работу центральной нервной системы и регулирует пищеварительную функцию организма человека, поддерживает водный и кислотно-щелочной баланс.", "(2)Недостаток хлорида натрия в рационе может привести к потере аппетита, повышенной утомляемости и ухудшению памяти.", "(3)Впрочем, довести себя до солевого голодания достаточно сложно, так как соль содержится в некоторых овощах и фруктах, а также в хлебобулочных и мясных изделиях.", "(4)Учёные подсчитали, что из готовых продуктов наш организм получает до 80 % необходимого количества соли, а в сутки организму нужно всего-то 6–8 г хлорида натрия.", "(5)Избыток соли увеличивает риск возникновения гипертонии, чрезмерное содержание хлорида натрия в организме вредит костной системе, поскольку он поглощает из организма кальций, необходимый для нормального функционирования костной системы."]}, "EC9E72": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) эмоции сформировались (предложение 1)", "2) исследования были систематизированы (предложение 2)", "3) учёным был приведён (предложение 3)", "4) реакции рассматривал (предложение 4)", "5) исследования — результат (предложение 5)"], "sentences": ["(1)Общепринятое положение о единых для человека и животных закономерностях эволюции мозга позволяет считать, что эмоции сформировались задолго до появления человека.", "(2)Именно с таких позиций рассмотрел эмоции Ч. Дарвин, его исследования были систематизированы в работе «Выражение эмоций у человека и животных».", "(3)Учёным был приведён большой материал по сравнительному анализу мимики, жестов, голосовых и вегетативных реакций при аффективных состояниях у человека и у представителей разных отрядов млекопитающих.", "(4)Выразительные движения Ч. Дарвин рассматривал как сформировавшиеся в процессе естественного отбора приспособительные реакции, существенные для общения с особями своего или других биологических видов.", "(5)Именно эти исследования привели Дарвина к убеждению, что многие чувства человека, проявляющиеся в мимике и жестах, — результат эволюционного процесса."]}, "937898": {"heading": "Укажите варианты ответов, в которых верно определена грамматическая основа в одном из предложений или в одной из частей сложного предложения текста. Запишите номера ответов.", "options": ["1) идея стара (предложение 1)", "2) атака состоялась (предложение 2)", "3) выходить, погружаться, наносить (предложение 3)", "4) обратить внимание (предложение 4)", "5) это казалось невероятным (предложение 5)"], "sentences": ["(1)Хотя идея построить судно, которое будет погружаться под воду и всплывать по желанию экипажа, достаточно стара, первые действующие подводные лодки появились только в XIX веке.", "(2)Тогда же, во время гражданской войны в США, состоялась и первая удачная атака подводной лодкой надводного корабля.", "(3)А в начале XX века появились технологии, позволившие таким лодкам выходить в открытое море, погружаться на несколько часов под воду и из глубины наносить торпедные удары по кораблям, находящимся на поверхности.", "(4)Уже в начале Первой мировой войны новый вид морского вооружения заставил весь мир обратить на себя внимание: немецкая подлодка в течение получаса пустила ко дну сразу три английских крейсера.", "(5)Это казалось невероятным: маленький кораблик с немногочисленным экипажем потопил три огромных военных судна, которые обслуживали сотни людей!"]}};
+const blocks = [
+  ['Устное повторение','Повторение','0–8','#ff82b9',5],
+  ['Первый № 2 разбираем вместе','Вместе','8–20','#72e2e4',6],
+  ['Исправь основу','Исправь основу','20–32','#ffd46c',4],
+  ['Верю / не верю','Верю / не верю','32–44','#bda6ff',4],
+  ['Собираем ответ к полному № 2','Полный № 2','44–54','#9de296',6],
+  ['Самостоятельно по два пункта','Самостоятельно','54–60','#ffab78',1]
+];
+const warm = [
+  ['C7C4FC',2,'Богдан, найди определение. Илья, найди два дополнения.','Какой? Кому? Что? Задайте вопросы от слов, с которыми связаны искомые члены.','<strong>Определение</strong> — «универсальный». <strong>Дополнения</strong> — «человеку» и «инструмент».',['универсальный','человеку','инструмент']],
+  ['96AE75',1,'Богдан, найди обстоятельство. Илья, назови предлог.','Когда это произошло? Какое короткое служебное слово входит в ответ на вопрос «когда»?','<strong>Обстоятельство</strong> — «в конце XIX века». <strong>Предлог</strong> — «в».',['в конце XIX века']],
+  ['4DB5DA',4,'Илья, назови по одному предлогу, союзу и частице.','Какое слово связывает существительное с другим словом, какое соединяет действия, а какое выражает отрицание?','<strong>«от»</strong> — предлог, <strong>«и»</strong> — союз, <strong>«не»</strong> — частица.',[]],
+  ['C7C4FC',2,'Какую основу запишем? Почему слово «инструмент» будет лишним в ответе к № 2?','Кто совершил действие? Что сделал? На какой вопрос отвечает «инструмент»?','<strong>Природа предоставила.</strong> Предоставила (что?) инструмент. Это дополнение.',['Природа','предоставила']]
+];
+const fixes = [
+  ['14C905',2,'сообщения хранятся','Что можно опустить, чтобы осталось только то, о чём говорится и что о нём сообщается?','сообщения хранятся <del>в памяти телефона</del>','«В памяти телефона» отвечает на вопрос «где?».'],
+  ['C2B595',1,'карта служила подсказкой','Что именно служило подсказкой?','<ins>карта</ins> служила подсказкой','В варианте пропущено подлежащее.'],
+  ['4DB5DA',1,'садовод поджигает','Кто выполняет действие? На что направлено действие?','<ins>садовод</ins> поджигает <del>кучи</del>','«Садовод» — подлежащее, «кучи» — дополнение.'],
+  ['CE1D70',1,'зоологи не могут установить','Найди «однако» и проверь вторую часть.','зоологи (не) могут <ins>установить</ins>','Инфинитив «установить» входит в состав сказуемого.']
+];
+const votes = [
+  ['3C015C',3,'<strong>Верно.</strong> Основа — «он был изобретён».','Что сообщается о компасе?'],
+  ['82E572',1,'<strong>Неверно.</strong> Основа главной части — «среда меняется». «Постоянно» — обстоятельство.','Что останется в главной части, если на время убрать придаточную?'],
+  ['3C015C',5,'<strong>Верно.</strong> Основа — «европейцы начали изготавливать». Инфинитив входит в состав сказуемого.','Какое действие начали выполнять европейцы?'],
+  ['96AE75',3,'<strong>Неверно.</strong> «Кино» и «свидетельствует» взяты из разных частей. Основы — «кино пользуется» и «что свидетельствует».','Сколько частей в предложении? Где проходит граница между ними?']
+];
+const fullTasks = {
+  A42059: {
+    result:'124',
+    roles:['Первый пункт показывает учитель.','Богдан называет подлежащее. Илья — сказуемое.','Илья называет подлежащее. Богдан — сказуемое.','Богдан объясняет пункт. Учитель помогает.','Илья объясняет пункт. Учитель помогает.'],
+    hints:['Что сказано о потенциале?','Что сказано о предмете, на который указывает «он»?','Что превышает показатели? Какую роль играет слово «показатели»?','Где заканчивается главная часть и начинается придаточная?','Какие страны обладают ресурсами? Каким членом предложения является слово «ресурсами»?'],
+    keys:[
+      ['Верно','«потенциал огромен».',['Потенциал','огромен']],
+      ['Верно','«он заключён».',['Он заключён']],
+      ['Неверно','«первое превышает». «Показатели» — дополнение.',['первое','превышает']],
+      ['Верно','«возможности имеются». Это основа придаточной части.',['возможности','имеются']],
+      ['Неверно','«Россия, Франция, Канада, Великобритания, Австралия, Аргентина, США обладают». «Ресурсами» — дополнение.',['обладают','Россия, Франция, Канада, Великобритания, Австралия, Аргентина, США']]
+    ]
+  },
+  E493AB: {
+    result:'345',
+    roles:['Богдан разбирает. Илья проверяет.','Илья разбирает. Богдан проверяет.','Богдан разбирает. Илья проверяет.','Илья разбирает. Богдан проверяет.','Разбираем вместе.'],
+    hints:['Сколько действий выполняет соль?','От какого слова ставим вопрос «что может сделать»?','В какой части предложения говорится о наличии соли?','Кто получает соль из готовых продуктов?','К какому слову относится «поглощает» в последней части?'],
+    keys:[
+      ['Неверно','У подлежащего «соль» три однородных сказуемых: «организует, регулирует, поддерживает».',['Соль','организует','регулирует','поддерживает']],
+      ['Неверно','Полная основа — «недостаток может привести».',['Недостаток','может привести']],
+      ['Верно','Основа — «соль содержится».',['соль содержится']],
+      ['Верно','Основа — «организм получает».',['организм получает']],
+      ['Верно','Основа — «он поглощает».',['он поглощает']]
+    ]
+  }
+};
+const solo = [
+  ['Богдан', [
+    ['EC9E72',2,'<strong>+ Верно.</strong> «исследования были систематизированы».'],
+    ['EC9E72',3,'<strong>− Неверно.</strong> «материал был приведён».']
+  ]],
+  ['Илья', [
+    ['CE1D70',4,'<strong>− Неверно.</strong> «мышь способна воспринимать».'],
+    ['937898',2,'<strong>+ Верно.</strong> «атака состоялась».']
+  ]]
+];
+
+const el = id => document.getElementById(id);
+let section = 0;
+let item = 0;
+let answer = false;
+let hint = false;
+let examples = false;
+let student = null;
+let done = false;
+let soloAnswers = [false, false];
+
+const escapeHTML = text => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const source = (code, num) => `<small class="meta">ОБЗ ${code}${num ? ` · предложение ${num}` : ''}</small>`;
+const variant = (code, num) => escapeHTML(word[code].options[num - 1]);
+const note = (cls, contents) => `<div class="${cls}">${contents}</div>`;
+const hintBox = text => hint ? note('hint', `<b>Подсказка.</b> ${escapeHTML(text)}`) : '';
+const reveal = text => answer ? note('reveal', text) : '';
+const controlsButton = (id, label, style = '', attributes = '') => `<button type="button" class="btn ${style}" id="${id}" ${attributes}>${label}</button>`;
+function sentence(code, num, marks = [], numbered = true) {
+  let raw = word[code].sentences[num - 1];
+  const prefix = raw.slice(0, 3);
+  raw = raw.slice(3);
+  const matches = marks.map(mark => {
+    const at = raw.indexOf(mark);
+    return [at, at + mark.length];
+  }).filter(([start]) => start >= 0).sort(([a], [b]) => a - b);
+  let cursor = 0;
+  let html = numbered ? `<span class="sentence-number">${prefix}</span>` : '';
+  for (const [start, end] of matches) {
+    html += escapeHTML(raw.slice(cursor, start)) + `<mark class="mark">${escapeHTML(raw.slice(start, end))}</mark>`;
+    cursor = end;
+  }
+  return html + escapeHTML(raw.slice(cursor));
+}
+const optionLabel = (code, num) => `<div class="source-option"><span class="caption">Вариант из ОБЗ</span><p class="foundation">${variant(code,num)}</p></div>`;
+
+function renderWarm() {
+  if (item === 0) {
+    return `<div class="pitch">
+      <article class="panel name-card"><h3>Богдан</h3><ul><li>На какие вопросы отвечают определение, дополнение и обстоятельство?</li><li>Как подчёркивается каждый из этих членов предложения?</li></ul></article>
+      <article class="panel name-card"><h3>Илья</h3><ul><li>На какие вопросы отвечает дополнение?</li><li>Как подчёркивается дополнение?</li><li>Приведи по одному своему примеру предлога, союза и частицы.</li></ul></article>
+    </div>${reveal(`<div class="lines">
+      <div><strong>Определение</strong><span class="sample wavy" aria-label="Волнистая линия">∿∿∿∿∿∿</span>Какой? Чей? Который?</div>
+      <div><strong>Дополнение</strong><span class="sample dashed" aria-label="Пунктирная линия"></span>Р. п. кого? чего?<br>Д. п. кому? чему?<br>В. п. кого? что?<br>Т. п. кем? чем?<br>П. п. о ком? о чём?</div>
+      <div><strong>Обстоятельство</strong><span class="sample dotted-dash" aria-label="Штрихпунктирная линия"></span>Где? Когда? Куда? Откуда? Как? Почему? Зачем?</div>
+    </div>`)}${examples ? note('reveal examples','<strong>Примеры.</strong> «под» — предлог, «но» — союз, «бы» — частица.') : ''}`;
+  }
+  const [code,num,question,tip,key,marks] = warm[item - 1];
+  return `<article class="panel warm"><p class="question">${question}</p><p class="sentence">${sentence(code,num,answer ? marks : [])}</p>${source(code,num)}
+    ${hintBox(tip)}${reveal(key + optionLabel(code,num))}</article>`;
+}
+function renderFull(code) {
+  const task = fullTasks[code];
+  const summary = item === 5;
+  const num = item + 1;
+  const key = task.keys[item];
+  const passage = word[code].sentences.map((_, i) => {
+    const active = !summary && item === i;
+    return `<p class="${active ? 'current' : ''}">${sentence(code,i+1,active && answer ? key[2] : [])}</p>`;
+  }).join('');
+  const options = word[code].options.map((label,i) =>
+    `<button type="button" id="option-${i}" class="option" data-option="${i}" aria-pressed="${!summary && item === i}">${escapeHTML(label)}</button>`).join('');
+  const summaryKey = code === 'A42059' ? '<p>Найди нужную часть предложения. Выдели основу целиком. Сверь с вариантом.</p>' : '';
+  return `<p class="prompt">${escapeHTML(word[code].heading)}</p>
+    <div class="full ${code === 'E493AB' ? 'final' : ''}">
+      <article class="panel passage-panel" aria-label="Микротекст"><div class="passage">${passage}</div>${source(code,summary ? null : num)}</article>
+      <section class="panel options-panel" aria-label="Варианты ответа"><span class="caption">Варианты ответа</span><div class="options">${options}</div>
+        <p class="role">${summary ? 'Запишите номера верных вариантов.' : task.roles[item]}</p>
+        ${summary ? reveal(`<strong>Ответ — ${task.result}.</strong>${summaryKey}`) : hintBox(task.hints[item]) + reveal(`<strong>${key[0]}.</strong> ${key[1]}`)}
+      </section>
+    </div>`;
+}
+function renderFix() {
+  const [code,num,basis,tip,edit,why] = fixes[item];
+  return `<article class="panel fix">
+    <p class="lede">${item % 2 ? 'Илья предлагает правку. Богдан объясняет.' : 'Богдан предлагает правку. Илья объясняет.'}</p>
+    <p class="sentence">${sentence(code,num)}</p>${source(code,num)}
+    ${optionLabel(code,num)}${hintBox(tip)}
+    ${reveal(`<div class="foundation">${edit}</div><strong>Основа — «${basis}».</strong> ${why}`)}
+  </article>`;
+}
+function renderVote() {
+  const [code,num,key,tip] = votes[item];
+  return `<p class="lede">Поставьте у себя «+» или «−» и покажите выбор одновременно.</p>
+    <div class="vote"><article class="panel"><p class="sentence">${sentence(code,num)}</p>${source(code,num)}</article>
+    <article class="panel source-option"><span class="caption">Вариант из ОБЗ</span><p class="foundation">${variant(code,num)}</p>
+    <div class="signs" aria-hidden="true">+ / −</div>
+    <p class="vote-note">${item % 2 ? 'Илья объясняет первым. Богдан называет полную основу.' : 'Богдан объясняет первым. Илья называет полную основу.'}</p></article></div>
+    ${hintBox(tip)}${reveal(key)}`;
+}
+function renderSolo() {
+  const people = solo.map(([name],i) => `<button type="button" class="person-btn" id="student-${i}" data-student="${i}" aria-expanded="${student === i}" aria-controls="solo-card"><span>${name}</span><small>${student === i ? 'Закрыть карточку' : 'Открыть 2 пункта'}</small></button>`).join('');
+  const cards = student === null ? '' : solo[student][1].map(([code,num,key]) =>
+    `<article class="panel solo-item"><p class="sentence">${sentence(code,num)}</p>${source(code,num)}${optionLabel(code,num)}${soloAnswers[student] ? note('reveal',key) : ''}</article>`).join('');
+  return `<p class="lede">Поставь плюс, если основа указана верно. Если в ней ошибка, поставь минус и запиши полную основу.</p>
+  <p class="prompt">3 минуты на решение · 3 минуты на сверку</p>
+  <div class="person-switch">${people}</div><div class="pitch" id="solo-card">${cards}</div>`;
+}
+function hasHint() {
+  return (section === 0 && item > 0) || section === 2 || section === 3 || ((section === 1 || section === 4) && item < 5);
+}
+function render() {
+  const [title,,time,color,total] = blocks[section];
+  el('board').style.setProperty('--accent',color);
+  el('board').dataset.full = !done && (section === 1 || section === 4);
+  el('title').textContent = done ? 'Урок завершён' : title;
+  el('timing').textContent = done ? 'ОГЭ № 2 · Грамматическая основа' : `Блок ${section+1} из 6 · ${time} мин`;
+  el('counter').hidden = done || total === 1;
+  el('counter').textContent = `${item+1} / ${total}`;
+  document.querySelectorAll('.nav-btn').forEach((button,i) => {
+    if (i === section) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+  const screens = [renderWarm,() => renderFull('A42059'),renderFix,renderVote,() => renderFull('E493AB'),renderSolo];
+  el('content').innerHTML = done ? '<article class="panel finish"><h3>Грамматическая основа</h3><p>Выберите блок слева, если нужно ещё раз открыть задание.</p></article>' : screens[section]();
+  let actions = controlsButton('prev','←','back','aria-label="Предыдущий пункт"' + (section === 0 && item === 0 ? ' disabled' : ''));
+  if (!done) {
+    if (hasHint()) actions += controlsButton('hint',hint ? 'Скрыть подсказку' : 'Показать подсказку','',`aria-expanded="${hint}"`);
+    if (section === 0 && item === 0) actions += controlsButton('examples',examples ? 'Скрыть примеры' : 'Показать примеры','',`aria-expanded="${examples}"`);
+    if (section < 5) actions += controlsButton('answer',answer ? 'Скрыть разбор' : 'Показать разбор','reveal-btn',`aria-expanded="${answer}"`);
+    if (section === 5 && student !== null) {
+      const open = soloAnswers[student];
+      actions += controlsButton('solo-answer',open ? 'Скрыть разбор' : 'Показать разбор','reveal-btn',`aria-expanded="${open}" aria-label="${open ? 'Скрыть разбор' : 'Показать разбор'} · ${solo[student][0]}"`);
+    }
+    actions += '<span class="spacer"></span>' + controlsButton('next',section === 5 ? 'Завершить урок' : 'Следующий пункт →','next');
+  }
+  el('controls').innerHTML = actions;
+  paintSkies();
+}
+function go(block, point = 0, focus = 'title') {
+  section = block;
+  item = point;
+  answer = hint = examples = done = false;
+  student = null;
+  soloAnswers = [false,false];
+  render();
+  el(focus)?.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function move(direction) {
+  if (done) {
+    if (direction < 0) go(5);
+    return;
+  }
+  const next = item + direction;
+  if (next >= 0 && next < blocks[section][4]) go(section,next);
+  else if (next < 0 && section > 0) go(section-1,blocks[section-1][4]-1);
+  else if (next >= blocks[section][4] && section < 5) go(section+1);
+  else if (direction > 0 && section === 5) {
+    done = true;
+    render();
+    el('title').focus({preventScroll:true});
+  }
+}
+function toggle(id) {
+  if (id === 'answer') answer = !answer;
+  if (id === 'hint') hint = !hint;
+  if (id === 'examples') examples = !examples;
+  if (id === 'solo-answer') soloAnswers[student] = !soloAnswers[student];
+  render();
+  el(id)?.focus({preventScroll:true});
+  if (el(id)?.getAttribute('aria-expanded') === 'true') {
+    const area = id === 'hint' ? '.hint' : id === 'examples' ? '.examples' : '.reveal';
+    const notes = [...el('content').querySelectorAll(area)];
+    const target = notes.at(-1);
+    if (target?.getBoundingClientRect().bottom > el('controls').getBoundingClientRect().top) {
+      target.scrollIntoView({block:'center'});
+    }
+  }
+}
+el('blocks').innerHTML = blocks.map(([,label,time,color],i) =>
+  `<button type="button" class="nav-btn" id="block-${i}" data-block="${i}" style="--nav-accent:${color}"><span class="nav-num">${i+1}</span><span>${label}<small class="nav-time">${time} мин</small></span></button>`).join('');
+el('blocks').addEventListener('click', event => {
+  const button = event.target.closest('[data-block]');
+  if (button) go(Number(button.dataset.block),0,button.id);
+});
+el('content').addEventListener('click', event => {
+  const option = event.target.closest('[data-option]');
+  if (option) {
+    const index = Number(option.dataset.option);
+    if (index !== item) go(section,index,option.id);
+    return;
+  }
+  const person = event.target.closest('[data-student]');
+  if (person) {
+    const index = Number(person.dataset.student);
+    student = student === index ? null : index;
+    soloAnswers = [false,false];
+    render();
+    el(person.id).focus({preventScroll:true});
+  }
+});
+el('controls').addEventListener('click', event => {
+  const id = event.target.closest('button')?.id;
+  if (id === 'next') move(1);
+  else if (id === 'prev') move(-1);
+  else if (id) toggle(id);
+});
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.repeat) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+el('download').hidden = !/^https?:$/.test(location.protocol);
+const fullscreen = el('fullscreen');
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fullscreen.textContent = 'Полный экран · F11';
+  }
+});
+document.addEventListener('fullscreenchange', () => {
+  const open = Boolean(document.fullscreenElement);
+  fullscreen.setAttribute('aria-pressed',open);
+  fullscreen.textContent = open ? '⛶ Выйти из режима' : '⛶ На весь экран';
+});
+
+const chalk = ['#ff6ba8','#ffcb42','#62dadd','#5d92ff','#bf85fb','#ff985c','#9ed974','#fff1e6'];
+function paintSky(canvas, seed, dense) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+  const scale = Math.min(window.devicePixelRatio || 1,2);
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale,scale);
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  function star(x,y,r,angle,hue) {
+    const corners = Array.from({length:10},(_,i) => {
+      const a = angle + i * Math.PI / 5;
+      const radius = r * (i % 2 ? .43 : 1) * (.91 + random() * .18);
+      return [Math.cos(a) * radius,Math.sin(a) * radius];
+    });
+    function outline(size,offset) {
+      ctx.beginPath();
+      corners.forEach(([px,py],i) => {
+        const fn = i ? 'lineTo' : 'moveTo';
+        ctx[fn](x + px * size + offset,y + py * size);
+      });
+      ctx.closePath();
+    }
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = hue;
+    ctx.fillStyle = hue;
+    ctx.lineWidth = r > 12 ? 2.1 : 1;
+    outline(1,0);
+    ctx.globalAlpha = r > 12 ? .46 : .8;
+    ctx.fill();
+    ctx.globalAlpha = .95;
+    ctx.stroke();
+    if (r > 12) {
+      ctx.lineWidth = .95;
+      ctx.globalAlpha = .72;
+      ctx.strokeStyle = '#fff0f9';
+      outline(.72,1);
+      ctx.stroke();
+      ctx.lineWidth = .65;
+      ctx.strokeStyle = hue;
+      outline(1.05,-1.8);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  for (let i = 0; i < (dense ? 115 : 80); i++) {
+    const x = random() * width;
+    const y = random() * height;
+    const r = random() * 1.1 + .2;
+    ctx.fillStyle = chalk[Math.floor(random() * chalk.length)];
+    ctx.globalAlpha = .24 + random() * .6;
+    ctx.fillRect(x,y,r,r);
+  }
+  ctx.globalAlpha = 1;
+  const shapes = dense
+    ? [[.11,.21,16,0],[.33,.18,25,2],[.58,.09,14,4],[.87,.18,37,3],[.94,.78,20,0],[.68,.4,10,1],[.16,.77,12,3],[.48,.73,13,5],[.78,.68,8,2],[.48,.17,5,7]]
+    : [[.58,.38,7,2],[.68,.23,12,1],[.76,.62,21,2],[.86,.27,11,4],[.93,.50,32,0],[.98,.16,11,5],[.98,.88,8,1],[.84,.86,6,6]];
+  for (const [x,y,r,color] of shapes) star(x*width,y*height,r,-Math.PI / 2 + (random()-.5)*.85,chalk[(color + (dense ? 0 : section))%chalk.length]);
+  ctx.globalAlpha = .5;
+  ctx.lineWidth = 1.1;
+  ctx.setLineDash([5,4]);
+  for (let i=0;i<3;i++) {
+    const x = width * (dense ? .58 : .87);
+    const y = height * (dense ? .62 : .83) + i * 5;
+    ctx.strokeStyle = chalk[(i + section + 1) % chalk.length];
+    ctx.beginPath();
+    ctx.moveTo(x-29,y+8);
+    ctx.quadraticCurveTo(x-11,y-11,x+22,y-16);
+    ctx.stroke();
+  }
+}
+function paintSkies() {
+  const skies = document.querySelectorAll('.sky');
+  paintSky(skies[0],11645,true);
+  paintSky(skies[1],5301 + section * 37,false);
+}
+window.addEventListener('resize',paintSkies);
+render();
+</script>
+</body>
+</html>
